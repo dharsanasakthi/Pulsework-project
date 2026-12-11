@@ -1,8 +1,7 @@
 import axios from "axios";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const AUTH_API_URL = import.meta.env.VITE_API_URL;
+import { API_URL } from "../api";
 
 const Signup = () => {
   const [name, setName] = useState("");
@@ -18,7 +17,7 @@ const Signup = () => {
     setError("");
 
     axios
-      .post(`${AUTH_API_URL}/signup`, {
+      .post(`${API_URL}/signup`, {
         name: name.trim(),
         email: email.trim(),
         password,
